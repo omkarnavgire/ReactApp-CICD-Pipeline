@@ -8,7 +8,7 @@ import { Sample } from './Sample';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <Sample />
+    <App />
   </React.StrictMode>
 );
 
