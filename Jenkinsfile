@@ -37,7 +37,12 @@ pipeline {
                 bat 'npm run build'
             }
         }
-
+        stage('Check PM2') {
+             steps {
+                  bat 'where pm2'
+                  bat 'pm2 --version'
+             }
+        }
         stage('Deploy') {
             steps {
 
