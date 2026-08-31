@@ -40,7 +40,27 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Build successful! Ready for deployment.'
+
+                bat '''
+                    if exist deploy rmdir /s /q deploy
+                    mkdir deploy
+                    xcopy /E /I /Y build deploy
+                '''
+
+                bat '''
+                    pm2 delete react-app 2>nul || exit /b 0
+                '''
+
+                bat '''
+                    pm2 serve deploy 3000 --name react-app --spa
+                '''
+
+                bat '''
+                    pm2 save
+                '''
+
+                echo 'React application deployed successfully!'
+                echo 'Open: http://localhost:3000'
             }
         }
     }
